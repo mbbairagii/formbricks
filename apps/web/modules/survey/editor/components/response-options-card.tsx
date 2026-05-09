@@ -5,7 +5,7 @@ import * as Collapsible from "@radix-ui/react-collapsible";
 import { CheckIcon } from "lucide-react";
 import { KeyboardEventHandler, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { TSurvey } from "@formbricks/types/surveys/types";
 import { cn } from "@/lib/cn";
 import { AdvancedOptionToggle } from "@/modules/ui/components/advanced-option-toggle";
@@ -54,7 +54,6 @@ export const ResponseOptionsCard = ({
   };
 
   const handleProtectSurveyPinChange = (pin: string) => {
-    //check if pin only contains numbers
     const validation = /^\d+$/;
     const isValidPin = validation.test(pin);
     if (!isValidPin) return toast.error(t("environments.surveys.edit.pin_can_only_contain_numbers"));
@@ -168,13 +167,12 @@ export const ResponseOptionsCard = ({
         t("environments.surveys.edit.response_limit_needs_to_exceed_number_of_received_responses", {
           responseCount,
         }),
-        {
-          id: "response-limit-error",
-        }
+        { id: "response-limit-error" }
       );
       return;
     }
   };
+
   const [parent] = useAutoAnimate();
 
   const handleRecaptchaToggle = () => {
@@ -243,18 +241,23 @@ export const ResponseOptionsCard = ({
             childBorder={true}>
             <label htmlFor="autoCompleteResponses" className="cursor-pointer bg-slate-50 p-4">
               <p className="text-sm font-semibold text-slate-700">
-                {t("environments.surveys.edit.automatically_mark_the_survey_as_complete_after")}
-                <Input
-                  autoFocus
-                  type="number"
-                  min={responseCount ? (responseCount + 1).toString() : "1"}
-                  id="autoCompleteResponses"
-                  value={localSurvey.autoComplete?.toString()}
-                  onChange={handleInputResponse}
-                  onBlur={handleInputResponseBlur}
-                  className="ml-2 mr-2 inline w-20 bg-white text-center text-sm"
+                <Trans
+                  i18nKey="environments.surveys.edit.automatically_mark_the_survey_as_complete_after_input_responses"
+                  components={{
+                    input: (
+                      <Input
+                        autoFocus
+                        type="number"
+                        min={responseCount ? (responseCount + 1).toString() : "1"}
+                        id="autoCompleteResponses"
+                        value={localSurvey.autoComplete?.toString()}
+                        onChange={handleInputResponse}
+                        onBlur={handleInputResponseBlur}
+                        className="ml-2 mr-2 inline w-20 bg-white text-center text-sm"
+                      />
+                    ),
+                  }}
                 />
-                {t("environments.surveys.edit.completed_responses")}
               </p>
             </label>
           </AdvancedOptionToggle>
@@ -280,7 +283,6 @@ export const ResponseOptionsCard = ({
                     <p className="mx-2">0.1</p>
                     <p className="mx-2 text-xs text-slate-500">Lenient</p>
                   </div>
-
                   <Slider
                     value={[recaptchaThreshold]}
                     className="grow"
@@ -305,7 +307,6 @@ export const ResponseOptionsCard = ({
 
           {localSurvey.type === "link" && (
             <>
-              {/* Adjust Survey Closed Message */}
               <AdvancedOptionToggle
                 htmlId="adjustSurveyClosedMessage"
                 isChecked={surveyClosedMessageToggle}
@@ -324,7 +325,6 @@ export const ResponseOptionsCard = ({
                       defaultValue={surveyClosedMessage.heading}
                       onChange={(e) => handleClosedSurveyMessageChange({ heading: e.target.value })}
                     />
-
                     <Label htmlFor="headline">{t("environments.surveys.edit.subheading")}</Label>
                     <Input
                       className="mt-2 bg-white"
@@ -337,7 +337,6 @@ export const ResponseOptionsCard = ({
                 </div>
               </AdvancedOptionToggle>
 
-              {/* Verify Email Section */}
               <AdvancedOptionToggle
                 htmlId="verifyEmailBeforeSubmission"
                 isChecked={verifyEmailToggle}
@@ -356,7 +355,6 @@ export const ResponseOptionsCard = ({
                 </div>
               </AdvancedOptionToggle>
 
-              {/* Protect Survey with Pin */}
               <AdvancedOptionToggle
                 htmlId="protectSurveyWithPin"
                 isChecked={isPinProtectionEnabled}

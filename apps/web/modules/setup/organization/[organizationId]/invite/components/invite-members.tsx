@@ -44,13 +44,17 @@ export const InviteMembers = ({ IS_SMTP_CONFIGURED, organizationId }: InviteMemb
           organizationId,
         });
         if (inviteResponse?.data) {
-          toast.success(`${t("setup.invite.invitation_sent_to")} ${member.email}!`);
+          toast.success(
+            t("setup.invite.invitation_sent_to_email", { email: member.email })
+          );
         } else {
           const errorMessage = getFormattedErrorMessage(inviteResponse);
           toast.error(errorMessage);
         }
       } catch (error) {
-        toast.error(`${t("setup.invite.failed_to_invite")} ${member.email}.`);
+        toast.error(
+          t("setup.invite.failed_to_invite_email", { email: member.email })
+        );
       }
     }
 

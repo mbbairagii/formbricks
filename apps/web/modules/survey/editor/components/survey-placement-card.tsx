@@ -5,7 +5,7 @@ import * as Collapsible from "@radix-ui/react-collapsible";
 import { CheckIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { TOverlay, TPlacement } from "@formbricks/types/common";
 import { TSurvey, TSurveyProjectOverwrites } from "@formbricks/types/surveys/types";
 import { Placement } from "@/modules/survey/editor/components/placement";
@@ -49,28 +49,19 @@ export const SurveyPlacementCard = ({
 
   const handlePlacementChange = (placement: TPlacement) => {
     if (setProjectOverwrites) {
-      setProjectOverwrites({
-        ...projectOverwrites,
-        placement,
-      });
+      setProjectOverwrites({ ...projectOverwrites, placement });
     }
   };
 
   const handleOverlay = (overlayValue: TOverlay) => {
     if (setProjectOverwrites) {
-      setProjectOverwrites({
-        ...projectOverwrites,
-        overlay: overlayValue,
-      });
+      setProjectOverwrites({ ...projectOverwrites, overlay: overlayValue });
     }
   };
 
   const handleClickOutsideClose = (clickOutsideClose: boolean) => {
     if (setProjectOverwrites) {
-      setProjectOverwrites({
-        ...projectOverwrites,
-        clickOutsideClose,
-      });
+      setProjectOverwrites({ ...projectOverwrites, clickOutsideClose });
     }
   };
 
@@ -96,7 +87,9 @@ export const SurveyPlacementCard = ({
             />
           </div>
           <div>
-            <p className="font-semibold text-slate-800">{t("environments.surveys.edit.survey_placement")}</p>
+            <p className="font-semibold text-slate-800">
+              {t("environments.surveys.edit.survey_placement")}
+            </p>
             <p className="mt-1 text-sm text-slate-500">
               {t("environments.surveys.edit.overwrite_the_global_placement_of_the_survey")}
             </p>
@@ -141,12 +134,18 @@ export const SurveyPlacementCard = ({
 
             <div>
               <p className="text-xs text-slate-500">
-                {t("environments.surveys.edit.to_keep_the_placement_over_all_surveys_consistent_you_can")}{" "}
-                <Link href={`/environments/${environmentId}/workspace/look`} target="_blank">
-                  <span className="underline">
-                    {t("environments.surveys.edit.set_the_global_placement_in_the_look_feel_settings")}
-                  </span>
-                </Link>
+                <Trans
+                  i18nKey="environments.surveys.edit.to_keep_placement_consistent_set_global_placement"
+                  components={{
+                    lnk: (
+                      <Link
+                        href={`/environments/${environmentId}/workspace/look`}
+                        target="_blank"
+                        className="underline"
+                      />
+                    ),
+                  }}
+                />
               </p>
             </div>
           </div>

@@ -5,7 +5,7 @@ import { Environment } from "@prisma/client";
 import * as Collapsible from "@radix-ui/react-collapsible";
 import { CheckIcon, LinkIcon, MonitorIcon } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { TSegment } from "@formbricks/types/segment";
 import { TSurvey, TSurveyType } from "@formbricks/types/surveys/types";
 import { getDefaultEndingCard } from "@/app/lib/survey-builder";
@@ -186,9 +186,7 @@ export const HowToSendCard = ({ localSurvey, setLocalSurvey, environment }: HowT
                             {t("environments.surveys.edit.formbricks_sdk_is_not_connected")}
                           </AlertTitle>
                           <AlertDescription>
-                            {t("common.connect_formbricks") +
-                              " " +
-                              t("environments.surveys.edit.and_launch_surveys_in_your_website_or_app")}
+                            {t("environments.surveys.edit.connect_formbricks_and_launch_surveys")}
                           </AlertDescription>
                           <AlertButton
                             onClick={() =>

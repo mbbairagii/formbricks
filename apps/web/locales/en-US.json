@@ -244,7 +244,6 @@
     "filter": "Filter",
     "finish": "Finish",
     "first_name": "First Name",
-    "follow_these": "Follow these",
     "formbricks_version": "Formbricks Version",
     "full_name": "Full name",
     "gathering_responses": "Gathering responses",
@@ -501,7 +500,8 @@
     "you_have_reached_your_limit_of_workspace_limit": "You have reached your limit of {projectLimit} workspaces.",
     "you_have_reached_your_monthly_response_limit_of": "You have reached your monthly response limit of",
     "you_will_be_downgraded_to_the_community_edition_on_date": "You will be downgraded to the Community Edition on {date}.",
-    "your_license_has_expired_please_renew": "Your enterprise license has expired. Please renew it to continue using enterprise features."
+    "your_license_has_expired_please_renew": "Your enterprise license has expired. Please renew it to continue using enterprise features.",
+    "follow_these_docs_to_configure_it": "Follow these <lnk>documentation</lnk> to configure it."
   },
   "emails": {
     "accept": "Accept",
@@ -604,7 +604,6 @@
       "how_do_code_actions_work": "How do Code Actions work?",
       "if_a_user_clicks_a_button_with_a_specific_css_class_or_id": "If a user clicks a button with a specific CSS class or id",
       "if_a_user_clicks_a_button_with_a_specific_text": "If a user clicks a button with a specific text",
-      "in_your_code_read_more_in_our": "in your code. Read more in our",
       "inner_text": "Inner Text",
       "invalid_action_type_code": "Invalid action type for code action.",
       "invalid_action_type_no_code": "Invalid action type for noCode action.",
@@ -639,9 +638,9 @@
       "user_clicked_download_button": "User clicked Download Button",
       "what_did_your_user_do": "What did your user do?",
       "what_is_the_user_doing": "What is the user doing?",
-      "you_can_track_code_action_anywhere_in_your_app_using": "You can track code action anywhere in your app using",
       "your_survey_would_be_shown_on_this_url": "Your survey would be shown on this URL.",
-      "your_survey_would_not_be_shown": "Your survey would not be shown."
+      "your_survey_would_not_be_shown": "Your survey would not be shown.",
+      "you_can_track_code_action_in_your_app_read_docs": "You can track code action anywhere in your app using {codeActionKey} in your code. Read more in our <lnk>documentation</lnk>."
     },
     "connect": {
       "congrats": "Congrats!",
@@ -858,7 +857,6 @@
         "slack_reconnect_button_description": "<b>Note:</b> We recently changed our Slack integration to also support private channels. Please reconnect your Slack workspace."
       },
       "slack_integration_description": "Instantly connect your Slack Workspace with Formbricks",
-      "to_configure_it": "to configure it.",
       "webhook_integration_description": "Trigger Webhooks based on actions in your surveys",
       "webhooks": {
         "add_webhook": "Add Webhook",
@@ -1598,7 +1596,6 @@
         "last_name": "Last Name",
         "let_people_upload_up_to_25_files_at_the_same_time": "Let people upload up to 25 files at the same time.",
         "limit_the_maximum_file_size": "Limit the maximum file size for uploads.",
-        "limit_upload_file_size_to": "Limit upload file size to",
         "link_survey_description": "Share a link to a survey page or embed it in a web page or email.",
         "list": "List",
         "load_segment": "Load segment",
@@ -1613,7 +1610,6 @@
         "matrix_all_fields": "All fields",
         "matrix_rows": "Rows",
         "max_file_size": "Max file size",
-        "max_file_size_limit_is": "Max file size limit is",
         "missing_first": "Missing first",
         "move_question_to_block": "Move question to block",
         "multiply": "Multiply *",
@@ -1871,7 +1867,9 @@
         "your_description_here_recall_information_with": "Your description here. Recall information with @",
         "your_question_here_recall_information_with": "Your question here. Recall information with @",
         "your_web_app": "Your web app",
-        "zip": "Zip"
+        "zip": "Zip",
+        "max_file_size_limit_is_amount_mb": "Max file size limit is {maxSizeInMBLimit} MB.",
+        "limit_upload_file_size_to_amount_mb": "Limit upload file size to {maxSizeInMBLimit} MB."
       },
       "error_deleting_survey": "An error occurred while deleting survey",
       "filter": {
@@ -2468,13 +2466,13 @@
     "invite": {
       "add_another_member": "Add another member",
       "continue": "Continue",
-      "failed_to_invite": "Failed to invite",
-      "invitation_sent_to": "Invitation sent to",
       "invite_your_organization_members": "Invite your Organization members",
       "life_s_no_fun_alone": "Life is no fun alone.",
       "skip": "Skip",
       "smtp_not_configured": "SMTP not configured",
-      "smtp_not_configured_description": "Invitations cannot be sent at this time because the email service is not configured. You can copy the invite link in the organization settings later."
+      "smtp_not_configured_description": "Invitations cannot be sent at this time because the email service is not configured. You can copy the invite link in the organization settings later.",
+      "invitation_sent_to_email": "Invitation sent to {email}.",
+      "failed_to_invite_email": "Failed to invite {email}."
     },
     "organization": {
       "create": {

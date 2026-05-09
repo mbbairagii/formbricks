@@ -6,7 +6,7 @@ import { PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { type JSX, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import type { TSurveyElement, TSurveyFileUploadElement } from "@formbricks/types/surveys/elements";
 import { TSurvey } from "@formbricks/types/surveys/types";
 import { TUserLocale } from "@formbricks/types/user";
@@ -62,7 +62,6 @@ export const FileUploadElementForm = ({
       (typeof billingInfo.limits.projects === "number" && billingInfo.limits.projects > 1);
 
     if (hasPaidCloudCapacity) {
-      // 1GB in MB
       return 1024;
     }
 
@@ -71,7 +70,6 @@ export const FileUploadElementForm = ({
 
   const handleMaxSizeInMBToggle = (checked: boolean) => {
     const defaultMaxSizeInMB = isFormbricksCloud ? maxSizeInMBLimit : 1024;
-
     updateElement(elementIdx, { maxSizeInMB: checked ? defaultMaxSizeInMB : undefined });
   };
 
@@ -136,7 +134,8 @@ export const FileUploadElementForm = ({
           title={t("environments.surveys.edit.allow_multiple_files")}
           description={t("environments.surveys.edit.let_people_upload_up_to_25_files_at_the_same_time")}
           childBorder
-          customContainerClass="p-0"></AdvancedOptionToggle>
+          customContainerClass="p-0"
+        />
 
         <AdvancedOptionToggle
           isChecked={!!element.maxSizeInMB}
@@ -148,40 +147,52 @@ export const FileUploadElementForm = ({
           customContainerClass="p-0">
           <label htmlFor="autoCompleteResponses" className="cursor-pointer bg-slate-50 p-4">
             <p className="text-sm font-semibold text-slate-700">
-              {t("environments.surveys.edit.limit_upload_file_size_to")}
-              <Input
-                autoFocus
-                type="number"
-                id="fileSizeLimit"
-                value={element.maxSizeInMB}
-                onChange={(e) => {
-                  const parsedValue = Number.parseInt(e.target.value, 10);
+              <Trans
+                i18nKey="environments.surveys.edit.limit_upload_file_size_to_input_mb"
+                components={{
+                  input: (
+                    <Input
+                      autoFocus
+                      type="number"
+                      id="fileSizeLimit"
+                      value={element.maxSizeInMB}
+                      onChange={(e) => {
+                        const parsedValue = Number.parseInt(e.target.value, 10);
 
-                  if (isFormbricksCloud && parsedValue > maxSizeInMBLimit) {
-                    toast.error(
-                      `${t("environments.surveys.edit.max_file_size_limit_is")} ${maxSizeInMBLimit} MB`
-                    );
-                    setIsMaxSizeError(true);
-                    updateElement(elementIdx, { maxSizeInMB: maxSizeInMBLimit });
-                    return;
-                  }
+                        if (isFormbricksCloud && parsedValue > maxSizeInMBLimit) {
+                          toast.error(
+                            t("environments.surveys.edit.max_file_size_limit_is_amount_mb", {
+                              amount: maxSizeInMBLimit,
+                            })
+                          );
+                          setIsMaxSizeError(true);
+                          updateElement(elementIdx, { maxSizeInMB: maxSizeInMBLimit });
+                          return;
+                        }
 
-                  updateElement(elementIdx, { maxSizeInMB: Number.parseInt(e.target.value, 10) });
+                        updateElement(elementIdx, { maxSizeInMB: Number.parseInt(e.target.value, 10) });
+                      }}
+                      className="ml-2 mr-2 inline w-20 bg-white text-center text-sm"
+                    />
+                  ),
                 }}
-                className="ml-2 mr-2 inline w-20 bg-white text-center text-sm"
               />
-              MB
             </p>
             {isMaxSizeError && (
               <p className="text-xs text-red-500">
-                {t("environments.surveys.edit.max_file_size_limit_is")} {maxSizeInMBLimit} MB.{" "}
-                {t("environments.surveys.edit.if_you_need_more_please")}
-                <Link
-                  className="underline"
-                  target="_blank"
-                  href={`/environments/${localSurvey.environmentId}/settings/billing`}>
-                  {t("common.please_upgrade_your_plan")}
-                </Link>
+                <Trans
+                  i18nKey="environments.surveys.edit.max_file_size_limit_is_amount_mb_please_upgrade"
+                  values={{ amount: maxSizeInMBLimit }}
+                  components={{
+                    lnk: (
+                      <Link
+                        className="underline"
+                        target="_blank"
+                        href={`/environments/${localSurvey.environmentId}/settings/billing`}
+                      />
+                    ),
+                  }}
+                />
               </p>
             )}
           </label>
@@ -192,9 +203,7 @@ export const FileUploadElementForm = ({
         elementType={element.type}
         validation={element.validation}
         onUpdateValidation={(validation) => {
-          updateElement(elementIdx, {
-            validation,
-          });
+          updateElement(elementIdx, { validation });
         }}
         element={element}
       />

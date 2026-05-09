@@ -31,8 +31,12 @@ export const UsageCard = ({ metric, currentCount, limit, isUnlimited, unlimitedL
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold text-slate-700">{metric}</p>
         <p className="text-sm text-slate-600">
-          {currentCount.toLocaleString()} / {limit.toLocaleString()}{" "}
-          <span className="text-slate-400">{t("environments.settings.billing.used")}</span>
+          <span className="text-slate-400">
+  {t("environments.settings.billing.current_of_limit_used", {
+    current: currentCount.toLocaleString(),
+    limit: limit.toLocaleString(),
+  })}
+</span>
         </p>
       </div>
       <BillingSlider value={currentCount} max={limit} />
